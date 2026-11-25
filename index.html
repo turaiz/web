@@ -398,8 +398,8 @@ footer b{font-family:var(--display);letter-spacing:.06em;color:var(--night-ink)}
 <footer><div class="wrap"><b data-cfg="marca-foot">RAÍZ</b><span id="foot-place"></span><span id="foot-valid"></span></div></footer>
 
 <script>
-/* ===================== CONFIGURACIÓN: editar solo este bloque ===================== */
-const CONFIG = {
+/* ===== CONFIGURACIÓN DE RESPALDO: la web carga config.json (la misma que usa el bot). Este bloque solo se usa si config.json no responde. ===== */
+let CONFIG = {
   marca: "RAÍZ",
   whatsapp: "54XXXXXXXXXX",          // formato internacional sin + ni espacios: 54 9 299 ... => "549299XXXXXXX"
   whatsappVisible: "+54 9 [NÚMERO]",
@@ -682,19 +682,24 @@ function render() {
 
 document.querySelectorAll("[data-mod]").forEach((b) => b.addEventListener("click", () => { state.mod = b.dataset.mod; render(); }));
 
-// static config text
-document.querySelectorAll('[data-cfg="marca"]').forEach((el) => { el.firstChild.nodeValue = CONFIG.marca; });
-document.querySelectorAll('[data-cfg="marca-foot"]').forEach((el) => { el.textContent = CONFIG.marca; });
-$("f-desde").textContent = ars(Math.min(...CONFIG.modelos.map((m) => m.semi)));
-$("f-plazo").textContent = CONFIG.plazoDias + " días";
-$("wa-num").textContent = CONFIG.whatsappVisible;
-$("addr").textContent = CONFIG.direccion;
-$("foot-place").textContent = CONFIG.fabrica + " · " + CONFIG.direccion;
-$("foot-valid").textContent = "Precios en pesos con IVA, puestos en la Confluencia. " + CONFIG.validez + ".";
-
-// form options
+function boot() {
+  // static config text
+  document.querySelectorAll('[data-cfg="marca"]').forEach((el) => { el.firstChild.nodeValue = CONFIG.marca; });
+  document.querySelectorAll('[data-cfg="marca-foot"]').forEach((el) => { el.textContent = CONFIG.marca; });
+  $("f-desde").textContent = ars(Math.min(...CONFIG.modelos.map((m) => m.semi)));
+  $("f-plazo").textContent = CONFIG.plazoDias + " días";
+  $("wa-num").textContent = CONFIG.whatsappVisible;
+  $("addr").textContent = CONFIG.direccion;
+  $("foot-place").textContent = CONFIG.fabrica + " · " + CONFIG.direccion;
+  $("foot-valid").textContent = "Precios en pesos con IVA, puestos en la Confluencia. " + CONFIG.validez + ".";
+  
+  // form options
+  fm.textContent = "";
+  CONFIG.modelos.forEach((m) => ["semillave", "llave en mano"].forEach((t) => { const o = document.createElement("option"); o.textContent = `${m.nombre} ${m.m2} m² · ${t}`; fm.appendChild(o); }));
+  $("hero-elev").innerHTML = facade(CONFIG.modelos.find((x) => x.id === "refugio"), true);
+  render();
+}
 const fm = $("f-mod");
-CONFIG.modelos.forEach((m) => ["semillave", "llave en mano"].forEach((t) => { const o = document.createElement("option"); o.textContent = `${m.nombre} ${m.m2} m² · ${t}`; fm.appendChild(o); }));
 fm.addEventListener("change", () => { fm.dataset.touched = "1"; });
 
 $("copy-num").addEventListener("click", async () => {
@@ -721,8 +726,11 @@ $("lead").addEventListener("submit", (ev) => {
 ["veh", "ing"].forEach((id) => $(id).addEventListener("input", (e) => {
   const v = parseNum(e.target.value); e.target.value = v ? v.toLocaleString("es-AR") : ""; renderSim();
 }));
-$("hero-elev").innerHTML = facade(CONFIG.modelos.find((x) => x.id === "refugio"), true);
-render();
+fetch("config.json", { cache: "no-store" })
+  .then((r) => (r.ok ? r.json() : null))
+  .then((c) => { if (c && Array.isArray(c.modelos) && c.modelos.length) CONFIG = c; })
+  .catch(() => {})
+  .finally(boot);
 </script>
 
 </body>
