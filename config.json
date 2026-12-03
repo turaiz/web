@@ -7,8 +7,8 @@
   "validez": "Precios válidos hasta [FECHA]",
   "plazoDias": "[PLAZO]",
   "tna": 0.3,
-  "ivaVenta": 0.105,
-  "ivaIntereses": 0.105,
+  "ivaVenta": 0.21,
+  "ivaIntereses": 0.21,
   "tasaUva": 0.1,
   "efectivoMin": 0.15,
   "vehiculo": {
