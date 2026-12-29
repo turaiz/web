@@ -69,7 +69,7 @@
         ]
       ],
       "semi": 45400000,
-      "llave": 61100000,
+      "llave": 66700000,
       "para": "El dos ambientes que más se alquila. Para invertir, para una segunda vivienda en el lote o para empezar.",
       "cols": 6,
       "ar": "6 / 6",
@@ -96,7 +96,8 @@
           "1 / 7",
           "4 / 7"
         ]
-      ]
+      ],
+      "planos": 5600000
     },
     {
       "id": "refugio",
@@ -122,7 +123,7 @@
         ]
       ],
       "semi": 54200000,
-      "llave": 72800000,
+      "llave": 80500000,
       "para": "La vivienda de la familia que llega a la zona. Entra en Neuquén Habita y en los créditos para construcción.",
       "cols": 8,
       "ar": "8 / 6.3",
@@ -154,7 +155,8 @@
           "4 / 9",
           "4 / 7"
         ]
-      ]
+      ],
+      "planos": 7700000
     },
     {
       "id": "familia",
@@ -184,7 +186,7 @@
         ]
       ],
       "semi": 65200000,
-      "llave": 89300000,
+      "llave": 99800000,
       "para": "Para quedarse: tres dormitorios y estar amplio, con el mejor precio por metro cuadrado.",
       "cols": 11,
       "ar": "10.8 / 6.3",
@@ -221,7 +223,8 @@
           "4 / 12",
           "4 / 7"
         ]
-      ]
+      ],
+      "planos": 10500000
     }
   ],
   "grupos": [

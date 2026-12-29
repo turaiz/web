@@ -277,7 +277,7 @@ h1{line-height:1.04} h3{font-weight:600}
       <div class="wiz-q">
         <div class="q"><span class="qn" id="q1"><i>1</i>¿Cuántos dormitorios necesitan?</span><div class="pick" role="group" aria-labelledby="q1" id="w-model"></div></div>
         <div class="q"><span class="qn" id="q2"><i>2</i>¿Cómo la querés recibir?</span><div class="pick" role="group" aria-labelledby="q2" id="w-mod">
-          <button type="button" data-w="llave">Lista para mudarme<small>Llave en mano: pisos, baño, cocina y pintura</small></button>
+          <button type="button" data-w="llave">Lista para mudarme<small>Llave en mano, con planos y permisos incluidos</small></button>
           <button type="button" data-w="semi">La termino yo<small>Semillave: cerrada, techada y aislada</small></button></div></div>
         <div class="q"><span class="qn" id="q3"><i>3</i>¿Cómo pensás pagar?</span><div class="pick" role="group" aria-labelledby="q3" id="w-pago"></div></div>
       </div>
@@ -370,7 +370,7 @@ h1{line-height:1.04} h3{font-weight:600}
       </div>
       <div class="box box--dark">
         <h3>Llave en mano</h3>
-        <p>Todo lo de semillave, terminado y listo para mudarte.</p>
+        <p>Todo lo de semillave, terminado, con planos y permisos, y listo para mudarte.</p>
         <ul>
           <li>Pisos, revestimientos y zócalos colocados</li>
           <li>Baño completo instalado</li>
@@ -378,6 +378,7 @@ h1{line-height:1.04} h3{font-weight:600}
           <li>Termotanque y mesada de cocina con bacha</li>
           <li>Pintura interior</li>
           <li>Limpieza final de obra</li>
+          <li>Planos, permisos municipales y dirección de obra con un arquitecto de tu ciudad, sobre nuestros planos aprobados por modelo</li>
         </ul>
       </div>
     </div>
@@ -478,13 +479,13 @@ let CONFIG = {
   planes: [ {tipo:"fija", ant:0.50, n:12}, {tipo:"fija", ant:0.40, n:18}, {tipo:"fija", ant:0.30, n:24},
             {tipo:"uva", ant:0.15, n:36}, {tipo:"uva", ant:0.15, n:48}, {tipo:"uva", ant:0.15, n:72} ],
   modelos: [
-    {id:"nido", nombre:"Nido", m2:36, dorm:"1 dormitorio", banos:"1 baño", medidas:"6,00 × 6,00 m", ventanas:4, dorms:1, fachada:[["p",1.2],["v",3.6]], semi:45400000, llave:61100000,
+    {id:"nido", nombre:"Nido", m2:36, dorm:"1 dormitorio", banos:"1 baño", medidas:"6,00 × 6,00 m", ventanas:4, dorms:1, fachada:[["p",1.2],["v",3.6]], semi:45400000, llave:66700000, planos:5600000,
      para:"El dos ambientes que más se alquila. Para invertir, para una segunda vivienda en el lote o para empezar.",
      cols:6, ar:"6 / 6", ambientes:[["Dormitorio","1 / 4","1 / 4"],["Baño","4 / 6","1 / 4",1],["Lav.","6 / 7","1 / 4",1],["Estar · comedor · cocina","1 / 7","4 / 7"]]},
-    {id:"refugio", nombre:"Refugio", m2:50, dorm:"2 dormitorios", banos:"1 baño", medidas:"8,00 × 6,30 m", ventanas:5, dorms:2, fachada:[["v",0.8],["p",3.55],["v",5.7]], semi:54200000, llave:72800000,
+    {id:"refugio", nombre:"Refugio", m2:50, dorm:"2 dormitorios", banos:"1 baño", medidas:"8,00 × 6,30 m", ventanas:5, dorms:2, fachada:[["v",0.8],["p",3.55],["v",5.7]], semi:54200000, llave:80500000, planos:7700000,
      para:"La vivienda de la familia que llega a la zona. Entra en Neuquén Habita y en los créditos para construcción.",
      cols:8, ar:"8 / 6.3", ambientes:[["Dormitorio","1 / 4","1 / 4"],["Baño","4 / 6","1 / 4",1],["Dormitorio","6 / 9","1 / 4"],["Cocina","1 / 4","4 / 7",1],["Estar · comedor","4 / 9","4 / 7"]]},
-    {id:"familia", nombre:"Familia", m2:68, dorm:"3 dormitorios", banos:"1 baño", medidas:"10,80 × 6,30 m", ventanas:6, dorms:3, fachada:[["v",0.8],["v",3.1],["p",5.5],["v",8.5]], semi:65200000, llave:89300000,
+    {id:"familia", nombre:"Familia", m2:68, dorm:"3 dormitorios", banos:"1 baño", medidas:"10,80 × 6,30 m", ventanas:6, dorms:3, fachada:[["v",0.8],["v",3.1],["p",5.5],["v",8.5]], semi:65200000, llave:99800000, planos:10500000,
      para:"Para quedarse: tres dormitorios y estar amplio, con el mejor precio por metro cuadrado.",
      cols:11, ar:"10.8 / 6.3", ambientes:[["Dormitorio","1 / 4","1 / 4"],["Dormitorio","4 / 7","1 / 4"],["Baño","7 / 9","1 / 4",1],["Dormitorio","9 / 12","1 / 4"],["Cocina","1 / 4","4 / 7",1],["Estar · comedor","4 / 12","4 / 7"]]}
   ],
@@ -672,7 +673,7 @@ function renderDetail() {
   });
   $("plan-note").textContent = `Esquema orientativo, sin escala exacta. ${m.medidas}, ${m.m2} m² cubiertos.`;
   $("p-semi").textContent = ars(m.semi); $("p-llave").textContent = ars(m.llave);
-  $("p-sinimp").textContent = `Precio sin impuestos nacionales: semillave ${ars(sinImp(m.semi))} · llave en mano ${ars(sinImp(m.llave))}.`;
+  $("p-sinimp").textContent = (m.planos ? `El llave en mano incluye planos, permisos y dirección de obra (${ars(m.planos)}). ` : "") + `Precio sin impuestos nacionales: semillave ${ars(sinImp(m.semi))} · llave en mano ${ars(sinImp(m.llave))}.`;
 }
 
 function parseNum(v) { return Number(String(v || "").replace(/[^0-9]/g, "")) || 0; }
@@ -774,7 +775,7 @@ function renderWiz() {
   if (wiz.pago === "contado") {
     $("w-lbl").textContent = "Precio de contado, puesta en tu lote";
     $("w-big").textContent = ars(r.contado);
-    $("w-det").textContent = `IVA incluido · ${ars(r.contado / r.m.m2)} por m²`;
+    $("w-det").textContent = `IVA incluido · ${ars(r.contado / r.m.m2)} por m²` + (state.mod === "llave" ? " · con planos y permisos" : "");
   } else {
     $("w-lbl").textContent = r.p.tipo === "uva" ? `Tu cuota mensual (la primera de ${r.p.n})` : `Tu cuota mensual fija (${r.p.n} cuotas)`;
     $("w-big").textContent = ars(r.c);
