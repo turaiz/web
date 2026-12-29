@@ -9,27 +9,30 @@
 <meta property="og:title" content="RAÍZ · Viviendas industrializadas en la Confluencia">
 <meta property="og:description" content="Nido 36 m², Refugio 50 m² y Familia 68 m². Semillave o llave en mano, con platea, flete y montaje.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Inter:wght@400;500;600&display=swap">
 <style>
 /* Layout: banded single page — light bands alternate with one dark "llave en mano" band; content in a 1200px column */
 :root{
-  --ground:#F2F3EF; --surface:#FFFFFF; --surface-2:#F7F8F5; --ink:#16201E; --ink-2:#3B4643; --muted:#4F5A57;
-  --line:#D5D9D3; --field:#B3BBB4; --pine:#2E6A4E; --pine-ink:#FFFFFF; --pine-hover:#245A41;
-  --night:#16201E; --night-ink:#F2F3EF; --night-muted:#C5CCC7; --night-line:#3A4744; --amber:#E0A23A; --amber-ink:#16201E;
-  --room:#FFFFFF; --room-wet:#E3EAE3; --wall:#16201E; --hatch-a:#E3E6E0; --hatch-b:#EBEDE8;
-  --display:"Archivo","Archivo Narrow","Helvetica Neue",Arial,sans-serif;
+  --ground:#FBF6F0; --surface:#FFFFFF; --surface-2:#F6EEE6; --ink:#2E2420; --ink-2:#54463F; --muted:#6B5D55;
+  --line:#EADDD0; --field:#CDBDAF; --pine:#A8533A; --pine-ink:#FFFFFF; --pine-hover:#8F4530;
+  --night:#3D2C29; --night-ink:#FBF3EC; --night-muted:#E0CFC5; --night-line:#5A4440; --amber:#F2B48C; --amber-ink:#2E2420;
+  --sage:#E4ECE2; --sage-ink:#3F5A45;
+  --room:#FFFFFF; --room-wet:#E4ECE2; --wall:#54463F; --hatch-a:#F3E9DF; --hatch-b:#F8F0E8;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
   --text:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --ground:#111816; --surface:#18211F; --surface-2:#1C2623; --ink:#EEF1EC; --ink-2:#C9D0CB; --muted:#A7B1AC;
-  --line:#2C3835; --field:#4A5753; --pine:#5FB089; --pine-ink:#0D1513; --pine-hover:#78C39E;
-  --night:#0B100F; --night-ink:#EEF1EC; --night-muted:#B9C2BD; --night-line:#2C3835; --amber:#E8B04F; --amber-ink:#0D1513;
-  --room:#22302C; --room-wet:#2A3B36; --wall:#EEF1EC; --hatch-a:#1C2623; --hatch-b:#212C29; color-scheme:dark}}
+  --ground:#1C1715; --surface:#251E1B; --surface-2:#2B2320; --ink:#F4ECE6; --ink-2:#DCCFC6; --muted:#B9AAA0;
+  --line:#3B302B; --field:#5A4B44; --pine:#E58E6E; --pine-ink:#1C1715; --pine-hover:#F0A68A;
+  --night:#120E0D; --night-ink:#F4ECE6; --night-muted:#CDBDB3; --night-line:#3B302B; --amber:#F4BE9B; --amber-ink:#1C1715;
+  --sage:#26302A; --sage-ink:#B9D2BF;
+  --room:#2E2622; --room-wet:#2C3530; --wall:#DCCFC6; --hatch-a:#2B2320; --hatch-b:#302724; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --ground:#111816; --surface:#18211F; --surface-2:#1C2623; --ink:#EEF1EC; --ink-2:#C9D0CB; --muted:#A7B1AC;
-  --line:#2C3835; --field:#4A5753; --pine:#5FB089; --pine-ink:#0D1513; --pine-hover:#78C39E;
-  --night:#0B100F; --night-ink:#EEF1EC; --night-muted:#B9C2BD; --night-line:#2C3835; --amber:#E8B04F; --amber-ink:#0D1513;
-  --room:#22302C; --room-wet:#2A3B36; --wall:#EEF1EC; --hatch-a:#1C2623; --hatch-b:#212C29; color-scheme:dark}
+  --ground:#1C1715; --surface:#251E1B; --surface-2:#2B2320; --ink:#F4ECE6; --ink-2:#DCCFC6; --muted:#B9AAA0;
+  --line:#3B302B; --field:#5A4B44; --pine:#E58E6E; --pine-ink:#1C1715; --pine-hover:#F0A68A;
+  --night:#120E0D; --night-ink:#F4ECE6; --night-muted:#CDBDB3; --night-line:#3B302B; --amber:#F4BE9B; --amber-ink:#1C1715;
+  --sage:#26302A; --sage-ink:#B9D2BF;
+  --room:#2E2622; --room-wet:#2C3530; --wall:#DCCFC6; --hatch-a:#2B2320; --hatch-b:#302724; color-scheme:dark}
 
 *{box-sizing:border-box}
 body{background:var(--ground);color:var(--ink);font-family:var(--text);font-size:16px;line-height:1.55;margin:0}
@@ -194,6 +197,31 @@ footer b{font-family:var(--display);letter-spacing:.06em;color:var(--night-ink)}
 @media (max-width:560px){ form.f{grid-template-columns:minmax(0,1fr)} .band{padding-block:52px} }
 @media (max-width:760px){ header.top{position:static} .nav-links{display:none} .nav{justify-content:space-between} }
 [hidden]{display:none!important}
+/* calidez: formas suaves y titulares con serif */
+h1,h2{font-weight:600;font-stretch:normal;letter-spacing:-0.02em}
+h1{line-height:1.04} h3{font-weight:600}
+.btn{border-radius:999px}
+.card,.detail,.box,.result,.sum,form.f,.photo,.wall,.opt,.wiz,.wiz-out{border-radius:20px}
+.card .elev{border-radius:14px}
+.hero-fig .elev{border-radius:20px}
+.eyebrow{color:var(--sage-ink)}
+/* presupuesto en 3 preguntas */
+.wiz{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
+.wiz-q{flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:26px}
+.q{display:flex;flex-direction:column;gap:10px}
+.q .qn{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px}
+.q .qn i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--sage);color:var(--sage-ink);font-size:15px}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.pick button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:14px 16px;border-radius:16px;border:1px solid var(--field);background:var(--surface);color:var(--ink);font:600 16px/1.25 var(--text);cursor:pointer;min-height:64px}
+.pick button small{font-weight:400;font-size:13.5px;color:var(--muted)}
+.pick button[aria-pressed="true"]{border:2px solid var(--pine);padding:13px 15px;background:var(--surface-2)}
+.wiz-out{flex:1 1 340px;min-width:0;background:var(--night);color:var(--night-ink);padding:28px;display:flex;flex-direction:column;gap:12px}
+.wiz-out .big{font-family:var(--display);font-weight:600;font-size:clamp(34px,4.2vw,50px);line-height:1;color:var(--amber);font-variant-numeric:tabular-nums}
+.wiz-out .sub{font-size:14px;color:var(--night-muted)}
+.wiz-out label{font-size:14px;font-weight:600}
+.wiz-out input,.wiz-out select{width:100%;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--night-line);background:var(--surface);color:var(--ink)}
+.wiz-out .err{color:var(--amber);font-size:13px}
+.wiz-out a.more{color:var(--amber)}
 @media (prefers-reduced-motion:no-preference){ .card,.chip,.btn{transition:background-color .15s,border-color .15s,color .15s} }
 </style>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}</style>
@@ -205,9 +233,9 @@ footer b{font-family:var(--display);letter-spacing:.06em;color:var(--night-ink)}
   <div class="wrap nav">
     <a class="brand" href="#inicio" data-cfg="marca">RAÍZ<small>viviendas industrializadas</small></a>
     <nav class="nav-links" aria-label="Principal">
-      <a href="#modelos">Modelos</a><a href="#arma">Armá tu vivienda</a><a href="#incluye">Qué incluye</a><a href="#proceso">Cómo trabajamos</a><a href="#cuotas">Financiación</a>
+      <a href="#presupuesto">Tu presupuesto</a><a href="#modelos">Modelos</a><a href="#arma">Armá tu vivienda</a><a href="#incluye">Qué incluye</a><a href="#proceso">Cómo trabajamos</a><a href="#cuotas">Financiación</a>
     </nav>
-    <a class="btn btn--pine" href="#contacto">Pedí tu presupuesto</a>
+    <a class="btn btn--pine" href="#presupuesto">Tu presupuesto en 1 minuto</a>
   </div>
 </header>
 
@@ -215,13 +243,13 @@ footer b{font-family:var(--display);letter-spacing:.06em;color:var(--night-ink)}
 <section id="inicio" class="wrap hero">
   <div class="stack" style="gap:22px">
     <p class="eyebrow">Neuquén · Plottier · Centenario · Cipolletti</p>
-    <h1>Tu vivienda en tu lote, lista en semanas.</h1>
-    <p class="lead">Viviendas industrializadas de entramado de madera, fabricadas bajo techo y montadas en la Confluencia. Tres modelos, precio cerrado puesto en tu lote y cuotas propias en pesos.</p>
-    <div class="row"><a class="btn btn--ink" href="#modelos">Ver los modelos</a><a class="btn btn--line" href="#cuotas">Calcular mi cuota</a></div>
+    <h1>Tu hogar, en tu lote, listo en semanas.</h1>
+    <p class="lead">Viviendas cálidas de madera, fabricadas bajo techo y montadas en la Confluencia. Elegís el modelo, sabés cuánto pagás desde el primer día y te mudás sin sorpresas.</p>
+    <div class="row"><a class="btn btn--pine" href="#presupuesto">Armá tu presupuesto en 1 minuto</a><a class="btn btn--line" href="#modelos">Ver los modelos</a></div>
     <div class="facts">
       <div class="fact"><b id="f-desde">$ 45.400.000</b><span>desde, semillave puesta en tu lote</span></div>
       <div class="fact"><b id="f-plazo">[PLAZO] días</b><span>de la firma a la entrega llave en mano</span></div>
-      <div class="fact"><b>Sin CAT</b><span>el entramado de madera es sistema tradicional</span></div>
+      <div class="fact"><b id="f-cuotas">72 cuotas</b><span>en pesos, con anticipo desde 15%</span></div>
     </div>
   </div>
   <div>
@@ -238,11 +266,44 @@ footer b{font-family:var(--display);letter-spacing:.06em;color:var(--night-ink)}
   </div>
 </section>
 
-<section id="modelos" class="band band--surface">
+<section id="presupuesto" class="band band--surface">
+  <div class="wrap stack" style="gap:28px">
+    <div class="stack" style="gap:10px;max-width:760px">
+      <p class="eyebrow">Tres preguntas, un minuto</p>
+      <h2>Tu presupuesto, sin vueltas</h2>
+      <p class="lead">Respondé tres preguntas y te mostramos el precio y la cuota. Si te cierra, te lo mandamos por WhatsApp con todo el detalle.</p>
+    </div>
+    <div class="wiz">
+      <div class="wiz-q">
+        <div class="q"><span class="qn" id="q1"><i>1</i>¿Cuántos dormitorios necesitan?</span><div class="pick" role="group" aria-labelledby="q1" id="w-model"></div></div>
+        <div class="q"><span class="qn" id="q2"><i>2</i>¿Cómo la querés recibir?</span><div class="pick" role="group" aria-labelledby="q2" id="w-mod">
+          <button type="button" data-w="llave">Lista para mudarme<small>Llave en mano: pisos, baño, cocina y pintura</small></button>
+          <button type="button" data-w="semi">La termino yo<small>Semillave: cerrada, techada y aislada</small></button></div></div>
+        <div class="q"><span class="qn" id="q3"><i>3</i>¿Cómo pensás pagar?</span><div class="pick" role="group" aria-labelledby="q3" id="w-pago"></div></div>
+      </div>
+      <div class="wiz-out" aria-live="polite">
+        <span class="sub" id="w-head"></span>
+        <span class="sub" id="w-lbl"></span>
+        <span class="big" id="w-big"></span>
+        <span class="sub" id="w-det"></span>
+        <div class="stack" style="gap:10px;margin-top:8px;padding-top:14px;border-top:1px solid var(--night-line)">
+          <div><label for="w-nombre">Tu nombre</label><input id="w-nombre" autocomplete="name"><div class="err" id="we-nombre" hidden>Escribí tu nombre.</div></div>
+          <div><label for="w-tel">Tu celular</label><input id="w-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="299 ..."><div class="err" id="we-tel" hidden>Dejanos un celular con código de área.</div></div>
+          <div><label for="w-loc">¿Dónde está tu lote?</label><select id="w-loc"><option>Neuquén</option><option>Plottier</option><option>Centenario</option><option>Cipolletti</option><option>Todavía no tengo lote</option><option>Otra localidad</option></select></div>
+          <a class="btn btn--amber" id="w-go" href="#" target="_blank" rel="noopener">Recibir mi presupuesto por WhatsApp</a>
+          <span class="sub">Precio de referencia con IVA. Lo confirmamos por escrito después de ver tu lote. <a class="more" href="#arma">¿Querés sumar galería, aire o placares?</a></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="modelos" class="band">
   <div class="wrap stack" style="gap:32px">
     <div class="stack" style="gap:10px;max-width:760px">
-      <h2>Tres modelos para cómo se vive en Neuquén</h2>
+      <h2>Tres modelos, según cómo vive tu familia</h2>
       <p class="lead">El dos ambientes que se alquila solo, la vivienda de dos dormitorios para la familia que llega a la zona y la de tres para quedarse.</p>
+      <p class="note" style="font-size:15px;color:var(--ink-2)"><b>Pensadas para crecer.</b> El techo es de una sola caída: cuando la familia crece, la ampliación se suma del otro lado sin desarmar el techo que ya tenés.</p>
     </div>
     <div class="seg" role="group" aria-label="Modalidad de entrega">
       <button type="button" class="chip" data-mod="semi" aria-pressed="false">Semillave</button>
@@ -673,9 +734,67 @@ function renderSim() {
       `(con IVA sobre intereses, sin seguros). Sujeto a aprobación crediticia. Condiciones definitivas en el contrato (art. 36, Ley 24.240).`;
 }
 
+
+const wiz = { pago: "uva" };
+function wizPlanIdx() {
+  const want = wiz.pago === "fija" ? "fija" : "uva";
+  const idx = CONFIG.planes.map((p, k) => [p, k]).filter(([p]) => p.tipo === want);
+  if (!idx.length) return state.plan;
+  return want === "fija" ? idx[idx.length - 1][1] : idx[idx.length - 1][1];
+}
+function wizMsg() {
+  const r = simCalc(), ch = chosen(r.m);
+  const base = `${r.m.nombre} ${r.m.m2} m² ${state.mod === "llave" ? "llave en mano" : "semillave"}`;
+  const pago = wiz.pago === "contado" ? `contado ${ars(r.contado)}` : `${planLabel(r.p)}: anticipo ${ars(r.efectivo)} y cuota estimada ${ars(r.c)}`;
+  return `Hola ${CONFIG.marca}, soy ${$("w-nombre").value.trim()} (${$("w-tel").value.trim()}). Quiero el presupuesto del modelo ${base}` +
+    (ch.length ? ` con ${ch.map(itemLabel).join(", ")}` : "") + `. Pago: ${pago}. Lote: ${$("w-loc").value}.`;
+}
+function renderWiz() {
+  const wm = $("w-model"); wm.textContent = "";
+  CONFIG.modelos.forEach((m) => {
+    const b = document.createElement("button"); b.type = "button";
+    b.setAttribute("aria-pressed", m.id === state.model ? "true" : "false");
+    b.append(document.createTextNode(m.dorm.replace(/ dormitorios?/, (x) => x)));
+    const sm = document.createElement("small"); sm.textContent = `Modelo ${m.nombre} · ${m.m2} m²`; b.appendChild(sm);
+    b.addEventListener("click", () => { state.model = m.id; render(); }); wm.appendChild(b);
+  });
+  document.querySelectorAll("#w-mod [data-w]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.w === state.mod ? "true" : "false"));
+  const wp = $("w-pago"); wp.textContent = "";
+  const fijas = CONFIG.planes.filter((p) => p.tipo === "fija"), uvas = CONFIG.planes.filter((p) => p.tipo === "uva");
+  const opts = [["contado", "De contado", "Con o sin entrega de tu vehículo"]];
+  if (fijas.length) { const p = fijas[fijas.length - 1]; opts.push(["fija", "Cuotas fijas", `${Math.round(p.ant * 100)}% de anticipo y ${p.n} cuotas en pesos`]); }
+  if (uvas.length) { const p = uvas[uvas.length - 1]; opts.push(["uva", "Cuota más baja", `${Math.round(p.ant * 100)}% de anticipo y hasta ${p.n} cuotas UVA`]); }
+  opts.forEach(([k, t, d]) => {
+    const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-pressed", wiz.pago === k ? "true" : "false");
+    b.append(document.createTextNode(t)); const sm = document.createElement("small"); sm.textContent = d; b.appendChild(sm);
+    b.addEventListener("click", () => { wiz.pago = k; if (k !== "contado") state.plan = wizPlanIdx(); render(); }); wp.appendChild(b);
+  });
+  const r = simCalc(), ch = chosen(r.m);
+  $("w-head").textContent = `${r.m.nombre} ${r.m.m2} m² · ${state.mod === "llave" ? "Lista para mudarte" : "Semillave"}` + (ch.length ? ` · ${ch.length} agregado${ch.length > 1 ? "s" : ""}` : "");
+  if (wiz.pago === "contado") {
+    $("w-lbl").textContent = "Precio de contado, puesta en tu lote";
+    $("w-big").textContent = ars(r.contado);
+    $("w-det").textContent = `IVA incluido · ${ars(r.contado / r.m.m2)} por m²`;
+  } else {
+    $("w-lbl").textContent = r.p.tipo === "uva" ? `Tu cuota mensual (la primera de ${r.p.n})` : `Tu cuota mensual fija (${r.p.n} cuotas)`;
+    $("w-big").textContent = ars(r.c);
+    $("w-det").textContent = `Anticipo ${ars(r.efectivo)} · precio de contado ${ars(r.contado)}` + (r.p.tipo === "uva" ? " · la cuota se ajusta por UVA" : "");
+  }
+  $("w-go").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(wizMsg());
+}
+document.querySelectorAll("#w-mod [data-w]").forEach((b) => b.addEventListener("click", () => { state.mod = b.dataset.w; render(); }));
+["w-nombre", "w-tel", "w-loc"].forEach((id) => $(id).addEventListener("input", () => { $("w-go").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(wizMsg()); }));
+$("w-go").addEventListener("click", (ev) => {
+  const n = $("w-nombre").value.trim(), t = $("w-tel").value.replace(/\D/g, "");
+  $("we-nombre").hidden = !!n; $("we-tel").hidden = t.length >= 8;
+  if (!n) { ev.preventDefault(); $("w-nombre").focus(); return; }
+  if (t.length < 8) { ev.preventDefault(); $("w-tel").focus(); return; }
+  $("w-go").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(wizMsg());
+});
+
 function render() {
   document.querySelectorAll("[data-mod]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mod === state.mod ? "true" : "false"));
-  renderCards(); renderDetail(); renderConfig(); renderSim();
+  renderCards(); renderDetail(); renderConfig(); renderSim(); renderWiz();
   const sel = $("f-mod"); const m = CONFIG.modelos.find((x) => x.id === state.model);
   if (sel.dataset.touched !== "1") sel.value = `${m.nombre} ${m.m2} m² · ${state.mod === "llave" ? "llave en mano" : "semillave"}`;
 }
@@ -696,6 +815,8 @@ function boot() {
   // form options
   fm.textContent = "";
   CONFIG.modelos.forEach((m) => ["semillave", "llave en mano"].forEach((t) => { const o = document.createElement("option"); o.textContent = `${m.nombre} ${m.m2} m² · ${t}`; fm.appendChild(o); }));
+  state.plan = wizPlanIdx();
+  { const u = CONFIG.planes.filter((p) => p.tipo === "uva"); if (u.length) $("f-cuotas").textContent = u[u.length - 1].n + " cuotas"; }
   $("hero-elev").innerHTML = facade(CONFIG.modelos.find((x) => x.id === "refugio"), true);
   render();
 }
