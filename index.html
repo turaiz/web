@@ -233,7 +233,7 @@ h1{line-height:1.04} h3{font-weight:600}
   <div class="wrap nav">
     <a class="brand" href="#inicio" data-cfg="marca">RAÍZ<small>viviendas industrializadas</small></a>
     <nav class="nav-links" aria-label="Principal">
-      <a href="#presupuesto">Tu presupuesto</a><a href="#modelos">Modelos</a><a href="#arma">Armá tu vivienda</a><a href="#incluye">Qué incluye</a><a href="#proceso">Cómo trabajamos</a><a href="#cuotas">Financiación</a>
+      <a href="#presupuesto">Tu presupuesto</a><a href="#fotos">Fotos</a><a href="#modelos">Modelos</a><a href="#arma">Armá tu vivienda</a><a href="#incluye">Qué incluye</a><a href="#proceso">Cómo trabajamos</a><a href="#cuotas">Financiación</a>
     </nav>
     <a class="btn btn--pine" href="#presupuesto">Tu presupuesto en 1 minuto</a>
   </div>
@@ -295,6 +295,36 @@ h1{line-height:1.04} h3{font-weight:600}
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="fotos" class="band band--surface">
+  <style>
+    .gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+    .gal-i{flex:0 0 min(78vw,520px);margin:0;scroll-snap-align:start;min-width:0}
+    .gal-i img{width:100%;height:340px;object-fit:cover;border-radius:18px;display:block;background:var(--surface-2)}
+    .gal-i figcaption{font-size:14px;color:var(--muted);padding-top:8px}
+    .gal-nav{display:flex;gap:8px}
+  </style>
+  <div class="wrap stack" style="gap:22px">
+    <div class="stack" style="gap:10px;max-width:760px">
+      <p class="eyebrow">Fotos reales, sin renders</p>
+      <h2>Así se entrega una vivienda terminada</h2>
+      <p class="lead">Vivienda de 42 m² con dos dormitorios, estructura de entramado de madera y terminación exterior en ladrillo visto. Cielorraso de madera, porcelanato en toda la casa y galería cubierta.</p>
+    </div>
+    <div class="gal" id="gal" tabindex="0" aria-label="Galería de fotos">
+        <figure class="gal-i"><img src="img/vivienda-42/fachada.jpg" alt="Frente con galería en L, vivienda RAÍZ de 42 m²" loading="lazy" width="1200" height="900"><figcaption>Frente con galería en L</figcaption></figure>
+        <figure class="gal-i"><img src="img/vivienda-42/living-cocina.jpg" alt="Living-comedor con cocina integrada, vivienda RAÍZ de 42 m²" loading="lazy" width="1200" height="900"><figcaption>Living-comedor con cocina integrada</figcaption></figure>
+        <figure class="gal-i"><img src="img/vivienda-42/living-ventanales.jpg" alt="Ventanales a la galería, vivienda RAÍZ de 42 m²" loading="lazy" width="1200" height="900"><figcaption>Ventanales a la galería</figcaption></figure>
+        <figure class="gal-i"><img src="img/vivienda-42/lateral-galeria.jpg" alt="Lateral y galería, vivienda RAÍZ de 42 m²" loading="lazy" width="1200" height="900"><figcaption>Lateral y galería</figcaption></figure>
+        <figure class="gal-i"><img src="img/vivienda-42/dormitorio-1.jpg" alt="Dormitorio, vivienda RAÍZ de 42 m²" loading="lazy" width="1200" height="900"><figcaption>Dormitorio</figcaption></figure>
+        <figure class="gal-i"><img src="img/vivienda-42/bano-lavatorio.jpg" alt="Baño completo, vivienda RAÍZ de 42 m²" loading="lazy" width="1200" height="900"><figcaption>Baño completo</figcaption></figure>
+        <figure class="gal-i"><img src="img/vivienda-42/pasillo.jpg" alt="Circulación a dormitorios y baño, vivienda RAÍZ de 42 m²" loading="lazy" width="1200" height="900"><figcaption>Circulación a dormitorios y baño</figcaption></figure>
+        <figure class="gal-i"><img src="img/vivienda-42/dormitorio-2.jpg" alt="Segundo dormitorio, vivienda RAÍZ de 42 m²" loading="lazy" width="1200" height="900"><figcaption>Segundo dormitorio</figcaption></figure>
+        <figure class="gal-i"><img src="img/vivienda-42/bano-ducha.jpg" alt="Ducha revestida, vivienda RAÍZ de 42 m²" loading="lazy" width="1200" height="900"><figcaption>Ducha revestida</figcaption></figure>
+        <figure class="gal-i"><img src="img/vivienda-42/frente.jpg" alt="Vista de frente, vivienda RAÍZ de 42 m²" loading="lazy" width="1200" height="900"><figcaption>Vista de frente</figcaption></figure>
+    </div>
+    <div class="gal-nav"><button class="btn btn--line" type="button" id="gal-prev" aria-label="Foto anterior">‹</button><button class="btn btn--line" type="button" id="gal-next" aria-label="Foto siguiente">›</button></div>
   </div>
 </section>
 
@@ -793,6 +823,11 @@ $("w-go").addEventListener("click", (ev) => {
   $("w-go").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(wizMsg());
 });
 
+
+{ const g = $("gal"), step = () => g.querySelector(".gal-i").getBoundingClientRect().width + 14;
+  $("gal-prev").addEventListener("click", () => g.scrollBy({left: -step(), behavior: "smooth"}));
+  $("gal-next").addEventListener("click", () => g.scrollBy({left: step(), behavior: "smooth"}));
+  g.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") g.scrollBy({left: step()}); if (e.key === "ArrowLeft") g.scrollBy({left: -step()}); }); }
 function render() {
   document.querySelectorAll("[data-mod]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mod === state.mod ? "true" : "false"));
   renderCards(); renderDetail(); renderConfig(); renderSim(); renderWiz();
